@@ -35,3 +35,6 @@ kotlin {
     val jvmMain by getting
   }
 }
+
+// Compose wants an executable to run a web target's UI tests with, and this module has no tests.
+tasks.matching { it.name == "checkComposeUiTestConfigurationForWasmJs" }.configureEach { enabled = false }
